@@ -26,7 +26,7 @@
 <p align="center">
   <a href="https://cleanyourphone.org/"><img src="https://img.shields.io/badge/live-cleanyourphone.org-a78bfa?labelColor=121316" alt="Live site"></a>
   <img src="https://img.shields.io/badge/license-MIT-a78bfa?labelColor=121316" alt="MIT">
-  <img src="https://img.shields.io/badge/analytics-none-a78bfa?labelColor=121316" alt="No analytics">
+  <img src="https://img.shields.io/badge/analytics-opt--in-a78bfa?labelColor=121316" alt="Analytics only with consent">
   <img src="https://img.shields.io/badge/languages-10-a78bfa?labelColor=121316" alt="10 languages">
   <a href="https://github.com/jparedesDS/cleanyourphone-app/releases"><img src="https://img.shields.io/github/v/release/jparedesDS/cleanyourphone-app?color=a78bfa&label=app&labelColor=121316" alt="app release"></a>
 </p>
@@ -40,8 +40,8 @@ checklist without needing Discord.
 
 Live: **<https://cleanyourphone.org/>**
 
-Static HTML, CSS and JavaScript. No framework, no build step, no external fonts, no analytics and no
-page-load third-party requests.
+Static HTML, CSS and JavaScript. No framework, no build step, no external fonts and no page-load
+third-party requests. Google Analytics loads only after the visitor accepts cookies (`consent.js`).
 
 <p align="center">
   <a href="https://cleanyourphone.org/">
@@ -56,14 +56,15 @@ page-load third-party requests.
 - **Choose your path:** skill on the left as the main product, app on the right as an Early MVP, and
   the CLI as a small GitHub link.
 - **How it works:** connect, review, apply or restore.
-- **176 profiles:** official full-color logos for Google, Samsung, Xiaomi, Redmi, POCO and OnePlus.
+- **176 profiles:** official logos for Google, Samsung, Xiaomi, Redmi, POCO, OnePlus, Motorola, OPPO,
+  vivo, Infinix and TECNO.
 - **Safety and FAQ:** the guardrails, undo limits, warranty and YouTube caveats.
-- **Feedback:** a real form that posts to a Cloudflare Worker and then to the maintainer's Discord.
-  No Discord account is needed to send.
+- **Feedback:** not on the landing page; the footer links to GitHub Discussions. The Windows app and
+  `scripts/feedback.py` still post to the Cloudflare Worker below.
 - **Ten languages:** English, Spanish, Portuguese (BR), French, German, Italian, Japanese, Simplified
   Chinese, Traditional Chinese and Korean, with a native `<select>` in the nav.
 - **Strict CSP, `security.txt`, canonical URLs, hreflang, Open Graph, JSON-LD, sitemap and a custom
-  404.** The CSP allows only self-hosted assets plus the feedback Worker on submit.
+  404.** The CSP allows self-hosted assets plus the Google Analytics origins used after consent.
 
 ## Languages
 
@@ -80,16 +81,15 @@ page-load third-party requests.
 | 繁體中文 | <https://cleanyourphone.org/zh-TW.html> |
 | 한국어 | <https://cleanyourphone.org/ko.html> |
 
-Every page has the same canonical/hreflang set, its own Open Graph/JSON-LD locale, and the shared
-feedback endpoint.
+Every page has the same canonical/hreflang set and its own Open Graph/JSON-LD locale.
 
 ## Feedback Worker
 
 ```text
-web form / app / skill  →  Cloudflare Worker  →  private Discord webhook
+app / skill helper  →  Cloudflare Worker  →  private Discord webhook
 ```
 
-- Endpoint used by the page:
+- Endpoint:
   `https://cleanyourphone-feedback.subtitleme.workers.dev`
 - The webhook and `IP_SALT` live as Worker secrets; they are never in this repository or the app.
 - The Worker accepts `feedback`, `bug` and `profile` messages with an optional checklist.
@@ -98,8 +98,7 @@ web form / app / skill  →  Cloudflare Worker  →  private Discord webhook
 - Deployment, KV binding, CORS and secret steps:
   [feedback-worker/README.md](feedback-worker/README.md).
 
-The web form sends only after the consent box is checked and **Send feedback** is pressed. The app
-and skill use the same endpoint. `tools/phone.py` stays network-free; the skill uses
+The landing page no longer has a form. The app and the skill helper use this endpoint. `tools/phone.py` stays network-free; the skill uses
 `scripts/feedback.py` as a separate opt-in helper.
 
 ## Preview locally
@@ -108,8 +107,7 @@ and skill use the same endpoint. `tools/phone.py` stays network-free; the skill 
 python -m http.server 8080
 ```
 
-Open <http://localhost:8080/>. The feedback form needs the Worker endpoint and shows a send error if
-it is unreachable.
+Open <http://localhost:8080/>.
 
 ## Files
 
@@ -119,8 +117,8 @@ it is unreachable.
 | `es.html` | Spanish landing page. |
 | `pt-BR.html`, `fr.html`, `de.html`, `it.html` | Portuguese, French, German and Italian pages. |
 | `ja.html`, `zh-CN.html`, `zh-TW.html`, `ko.html` | Japanese, Simplified Chinese, Traditional Chinese and Korean pages. |
-| `styles.css` | Shared styles, language selector, feedback form and responsive layout. |
-| `app.js` | Language picker, copy buttons, localized toast/feedback strings and the opt-in form. |
+| `styles.css` | Shared styles, language selector and responsive layout. |
+| `app.js` | Language picker, copy buttons and localized toast strings. |
 | `assets/logo.svg`, `assets/favicon.svg` | Primary mark and favicon. |
 | `assets/banner.png` | Repository and page banner (1600×440). |
 | `assets/og.png` | Social preview image (1280×640). |
@@ -131,16 +129,15 @@ it is unreachable.
 | `robots.txt`, `sitemap.xml` | Crawler metadata. |
 | `.well-known/security.txt` | Security contact and policy. |
 | `404.html` | Not-found page. |
-| `tests/test_site.py` | Link, ID, language, CSP, metadata, feedback and asset checks. |
+| `tests/test_site.py` | Link, ID, language, CSP, consent, metadata and asset checks. |
 
 ## Release sync
 
 - `softwareVersion` in all ten landing pages must match `VERSION` in `tools/phone.py` in the
   skill repository. Current CLI: **`0.6.1`**.
 - The app card links to `releases/latest` and states the current app version: **`v0.5.0`**.
-- The feedback endpoint is duplicated in the two HTML files (`data-endpoint`) and in the app
-  (`FEEDBACK_ENDPOINT`). Change all three together.
-- When the JSON-LD block changes, recompute the CSP `sha256` hash in both pages and run the tests.
+- The feedback endpoint lives in the app (`FEEDBACK_ENDPOINT`) and `feedback-worker/`.
+- When the JSON-LD block changes, recompute the CSP `sha256` hash in every page and run the tests.
 
 ## Brand assets
 
@@ -172,12 +169,12 @@ Pages artifact.
 ## Tests
 
 ```bash
-python -m pytest -q
+python -m unittest discover -s tests
 ```
 
-Current site suite: **30 passed, 999 subtests**. It checks local links and assets, duplicate IDs,
-the ten-language selector, page language, analytics absence, inline-style absence, the CSP hash
-against JSON-LD, the feedback endpoint and CSP, third-party page-load requests, canonical/hreflang
+Current site suite: **31 passed**. It checks local links and assets, duplicate IDs, the ten-language
+selector, page language, that no tracking loads without consent, inline-style absence, the CSP hash
+against JSON-LD, no feedback form or Pulse script, third-party page-load requests, canonical/hreflang
 metadata for every locale, PNG dimensions, the sitemap, `security.txt`, the skill-first order, the
 prompt card and the inline icon system.
 

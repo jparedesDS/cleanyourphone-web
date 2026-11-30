@@ -251,7 +251,8 @@ class SiteTest(unittest.TestCase):
                 self.assertNotIn("#E2C15C", svg.upper())
 
     def test_brand_logos_are_transparent_pngs(self):
-        for brand in ("google", "samsung", "xiaomi", "redmi", "poco", "oneplus"):
+        for brand in ("google", "samsung", "xiaomi", "redmi", "poco", "oneplus",
+                      "motorola", "oppo", "vivo", "infinix", "tecno"):
             path = ROOT / "assets" / "brands" / f"{brand}.png"
             with self.subTest(brand=brand):
                 data = path.read_bytes()
@@ -278,8 +279,9 @@ class SiteTest(unittest.TestCase):
                 self.assertLess(strip_start, start)
                 self.assertIn('aria-hidden="true"', strip)
                 self.assertEqual(strip.count('class="provider-strip-group"'), 4)
-                self.assertEqual(strip.count('class="provider-strip-item"'), 24)
-                for brand in ("google", "samsung", "xiaomi", "redmi", "poco", "oneplus"):
+                self.assertEqual(strip.count('class="provider-strip-item"'), 44)
+                for brand in ("google", "samsung", "xiaomi", "redmi", "poco", "oneplus",
+                      "motorola", "oppo", "vivo", "infinix", "tecno"):
                     self.assertEqual(strip.count(f"assets/brands/{brand}.png"), 4)
 
     def test_app_is_labelled_early_mvp_and_has_a_download(self):
