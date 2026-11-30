@@ -136,7 +136,7 @@ it is unreachable.
 ## Release sync
 
 - `softwareVersion` in all ten landing pages must match `VERSION` in `tools/phone.py` in the
-  skill repository. Current CLI: **`0.6.0`**.
+  skill repository. Current CLI: **`0.6.1`**.
 - The app card links to `releases/latest` and states the current app version: **`v0.5.0`**.
 - The feedback endpoint is duplicated in the two HTML files (`data-endpoint`) and in the app
   (`FEEDBACK_ENDPOINT`). Change all three together.
