@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#121316">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-1h2DBtb0xeVflLaC5b6IlnXPS8wk50RiGCy8sw6L67M=' https://pulse.subtitleme.workers.dev https://www.googletagmanager.com; connect-src https://cleanyourphone-feedback.subtitleme.workers.dev https://pulse.subtitleme.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-mAF6V38goRJZrIyZ8WqTJUQBvVjoxthcRG/xtbBdMc8=' https://pulse.subtitleme.workers.dev https://www.googletagmanager.com; connect-src https://cleanyourphone-feedback.subtitleme.workers.dev https://pulse.subtitleme.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://cleanyourphone.org/zh-CN.html">
   <link rel="alternate" hreflang="en" href="https://cleanyourphone.org/">
   <link rel="alternate" hreflang="es" href="https://cleanyourphone.org/es.html">
@@ -50,7 +50,7 @@
     "description": "面向编程智能体的开源技能，可通过 ADB 停用预装的 Android 应用。无需 root，无需卸载，可逆。",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Windows, macOS, Linux",
-    "softwareVersion": "0.3.4",
+    "softwareVersion": "0.6.0",
     "license": "https://opensource.org/licenses/MIT",
     "codeRepository": "https://github.com/jparedesDS/cleanyourphone",
     "url": "https://cleanyourphone.org/zh-CN.html",
@@ -131,7 +131,7 @@
             <a class="button button-primary" href="https://github.com/jparedesDS/cleanyourphone/blob/main/SKILL.md" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-skill"/></svg> 打开技能</a>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourphone-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-app"/></svg> 下载 Windows 版</a>
           </div>
-          <p class="trust-line">免费 · MIT · 无需 root · 无遥测 · 157 个配置 · 4 款真机测试</p>
+          <p class="trust-line">免费 · MIT · 无需 root · 无遥测 · 176 个配置 · 4 款真机测试</p>
         </div>
 
         <div class="hero-card">
@@ -219,7 +219,7 @@ https://github.com/<wbr>jparedesDS/<wbr>cleanyourphone
             <h3>下载应用</h3>
             <p>对于更喜欢点按而非提示词的人，应用是更简单的方式。Windows 10/11 安装程序，已在 OnePlus 6T 上测试。它会先备份，并且只在受支持、已测试的手机上继续。</p>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourphone-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-app"/></svg> 下载 Windows 版</a>
-            <p class="path-note">早期 MVP · Windows 10/11 · v0.2.3 · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">连接指南</a></p>
+            <p class="path-note">早期 MVP · Windows 10/11 · v0.5.0 · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">连接指南</a></p>
           </article>
         </div>
         <p class="section-note">更喜欢终端？<a href="https://github.com/jparedesDS/cleanyourphone" rel="noopener">CLI 仍保留在 GitHub 上。</a></p>
@@ -268,7 +268,7 @@ https://github.com/<wbr>jparedesDS/<wbr>cleanyourphone
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/poco.png" alt="POCO" height="24"></div><span>16 个配置 · F、X 和 M 系列 · 仅 documented</span></li>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/oneplus.png" alt="OnePlus" height="24"></div><span>8 个配置 · OnePlus 6T 真机测试</span></li>
         </ul>
-        <p class="section-note">只有在已测试版本上的 <b>device</b> 机型配置才能自动应用。其他一切都只是可供审阅的起点。<a href="https://github.com/jparedesDS/cleanyourphone/blob/main/profiles/README.md" rel="noopener">浏览 157 个配置 ↗</a></p>
+        <p class="section-note">只有在已测试版本上的 <b>device</b> 机型配置才能自动应用。其他一切都只是可供审阅的起点。<a href="https://github.com/jparedesDS/cleanyourphone/blob/main/profiles/README.md" rel="noopener">浏览 176 个配置 ↗</a></p>
         <p class="trademark-note">品牌名称和标志是其各自所有者的商标。</p>
       </div>
     </section>
@@ -312,7 +312,7 @@ https://github.com/<wbr>jparedesDS/<wbr>cleanyourphone
           <details><summary>它会卸载任何东西吗？</summary><p>不会。唯一的状态更改是 <code>pm disable-user --user 0</code>。不卸载、不隐藏、不清除数据、不使用 root。<code>pm enable</code> 就是撤销。</p></details>
           <details><summary>如果出了问题怎么办？</summary><p>停下来。如果 ADB 仍能看到手机，运行 <code>restore</code>。如果撤销日志丢失，运行 <code>restore --from-backup &lt;folder&gt;</code> 并检查清单。如果手机无法开机，恢复指南涵盖安全模式、ADB 和恢复；恢复出厂设置是最后的手段。</p></details>
           <details><summary>为什么停用而不是卸载？</summary><p><code>pm uninstall --user 0</code> 会为主用户移除该软件包，并可能使 OTA 更新、恢复出厂的预期或 OEM 恢复流程复杂化。<code>pm disable-user --user 0</code> 会就地冻结它，并用 <code>pm enable</code> 逆转。</p></details>
-          <details><summary>平板电脑上可用吗？</summary><p>可以，需 Android 8+ 并具备 ADB。平板机型配置会设置 <code>form_factor: tablet</code>；缺少拨号器或短信角色只是警告，不是失败。主屏幕和键盘检查仍然适用。</p></details>
+          <details><summary>平板电脑上可用吗？</summary><p>可以，需 Android 6+ 并具备 ADB。平板机型配置会设置 <code>form_factor: tablet</code>；缺少拨号器或短信角色只是警告，不是失败。主屏幕和键盘检查仍然适用。</p></details>
           <details><summary>免费吗？</summary><p>是。MIT 许可证。没有账号、没有订阅、没有遥测，也没有 CleanYourPhone 托管服务。</p></details>
         </div>
       </div>

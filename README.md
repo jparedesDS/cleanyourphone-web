@@ -56,7 +56,7 @@ page-load third-party requests.
 - **Choose your path:** skill on the left as the main product, app on the right as an Early MVP, and
   the CLI as a small GitHub link.
 - **How it works:** connect, review, apply or restore.
-- **157 profiles:** official full-color logos for Google, Samsung, Xiaomi, Redmi, POCO and OnePlus.
+- **176 profiles:** official full-color logos for Google, Samsung, Xiaomi, Redmi, POCO and OnePlus.
 - **Safety and FAQ:** the guardrails, undo limits, warranty and YouTube caveats.
 - **Feedback:** a real form that posts to a Cloudflare Worker and then to the maintainer's Discord.
   No Discord account is needed to send.
@@ -136,8 +136,8 @@ it is unreachable.
 ## Release sync
 
 - `softwareVersion` in all ten landing pages must match `VERSION` in `tools/phone.py` in the
-  skill repository. Current CLI: **`0.3.4`**.
-- The app card links to `releases/latest` and states the current app version: **`v0.2.3`**.
+  skill repository. Current CLI: **`0.6.0`**.
+- The app card links to `releases/latest` and states the current app version: **`v0.5.0`**.
 - The feedback endpoint is duplicated in the two HTML files (`data-endpoint`) and in the app
   (`FEEDBACK_ENDPOINT`). Change all three together.
 - When the JSON-LD block changes, recompute the CSP `sha256` hash in both pages and run the tests.

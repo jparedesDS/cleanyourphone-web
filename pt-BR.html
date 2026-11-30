@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#121316">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-RqWsVQ3MvNK5/nFK5T7AzE/gKFJ3WjWmQeZmMK8Rf4E=' https://pulse.subtitleme.workers.dev https://www.googletagmanager.com; connect-src https://cleanyourphone-feedback.subtitleme.workers.dev https://pulse.subtitleme.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-hFM1W7qwFzFiXiauBj/N7FqOLo+ajLneD8EL8PfhEew=' https://pulse.subtitleme.workers.dev https://www.googletagmanager.com; connect-src https://cleanyourphone-feedback.subtitleme.workers.dev https://pulse.subtitleme.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://cleanyourphone.org/pt-BR.html">
   <link rel="alternate" hreflang="en" href="https://cleanyourphone.org/">
   <link rel="alternate" hreflang="es" href="https://cleanyourphone.org/es.html">
@@ -50,7 +50,7 @@
     "description": "Skill de código aberto para agentes que desativam apps preinstaladas do Android via ADB. Sem root, sem desinstalar, reversível.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Windows, macOS, Linux",
-    "softwareVersion": "0.3.4",
+    "softwareVersion": "0.6.0",
     "license": "https://opensource.org/licenses/MIT",
     "codeRepository": "https://github.com/jparedesDS/cleanyourphone",
     "url": "https://cleanyourphone.org/pt-BR.html",
@@ -131,7 +131,7 @@
             <a class="button button-primary" href="https://github.com/jparedesDS/cleanyourphone/blob/main/SKILL.md" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-skill"/></svg> Abrir a skill</a>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourphone-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-app"/></svg> Baixar para Windows</a>
           </div>
-          <p class="trust-line">Grátis · MIT · Sem root · Sem telemetria · 157 perfis · 4 testados em dispositivo</p>
+          <p class="trust-line">Grátis · MIT · Sem root · Sem telemetria · 176 perfis · 4 testados em dispositivo</p>
         </div>
 
         <div class="hero-card">
@@ -219,7 +219,7 @@ Me dê o comando de desfazer.</code></pre>
             <h3>Baixe o app</h3>
             <p>O app é o caminho simples para quem prefere botões a prompts. Instalador para Windows 10/11, testado em um OnePlus 6T. Ele faz backup antes e só continua em um celular compatível e testado.</p>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourphone-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-app"/></svg> Baixar para Windows</a>
-            <p class="path-note">MVP inicial · Windows 10/11 · v0.2.3 · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">Guia de conexão</a></p>
+            <p class="path-note">MVP inicial · Windows 10/11 · v0.5.0 · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">Guia de conexão</a></p>
           </article>
         </div>
         <p class="section-note">Prefere o terminal? <a href="https://github.com/jparedesDS/cleanyourphone" rel="noopener">A CLI continua no GitHub.</a></p>
@@ -268,7 +268,7 @@ Me dê o comando de desfazer.</code></pre>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/poco.png" alt="POCO" height="24"></div><span>16 perfis · famílias F, X e M · apenas documentados</span></li>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/oneplus.png" alt="OnePlus" height="24"></div><span>8 perfis · OnePlus 6T testado em dispositivo</span></li>
         </ul>
-        <p class="section-note">Só um perfil <b>device</b> em uma build testada pode ser aplicado automaticamente. Todo o resto é um ponto de partida revisável. <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/profiles/README.md" rel="noopener">Ver os 157 perfis ↗</a></p>
+        <p class="section-note">Só um perfil <b>device</b> em uma build testada pode ser aplicado automaticamente. Todo o resto é um ponto de partida revisável. <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/profiles/README.md" rel="noopener">Ver os 176 perfis ↗</a></p>
         <p class="trademark-note">Nomes e logotipos são marcas registradas de seus respectivos proprietários.</p>
       </div>
     </section>
@@ -312,7 +312,7 @@ Me dê o comando de desfazer.</code></pre>
           <details><summary>Isso desinstala alguma coisa?</summary><p>Não. A única mudança de estado é <code>pm disable-user --user 0</code>. Sem desinstalar, ocultar, limpar dados ou root. <code>pm enable</code> é o desfazer.</p></details>
           <details><summary>E se algo der errado?</summary><p>Pare. Execute <code>restore</code> se o ADB ainda enxergar o celular. Se o journal de desfazer for perdido, execute <code>restore --from-backup &lt;pasta&gt;</code> e revise a lista. Se o celular não ligar, o guia de recuperação cobre modo seguro, ADB e recovery; o reset de fábrica é o último recurso.</p></details>
           <details><summary>Por que desativar em vez de desinstalar?</summary><p><code>pm uninstall --user 0</code> remove o pacote para o usuário principal e pode complicar atualizações OTA, expectativas de reset de fábrica ou fluxos de restauração do fabricante. <code>pm disable-user --user 0</code> o congela no lugar e reverte com <code>pm enable</code>.</p></details>
-          <details><summary>Funciona em tablets?</summary><p>Sim, no Android 8+ com ADB. Perfis de tablet definem <code>form_factor: tablet</code>; a ausência do role de discador ou SMS é um aviso, não uma falha. As verificações de Home e teclado continuam valendo.</p></details>
+          <details><summary>Funciona em tablets?</summary><p>Sim, no Android 6+ com ADB. Perfis de tablet definem <code>form_factor: tablet</code>; a ausência do role de discador ou SMS é um aviso, não uma falha. As verificações de Home e teclado continuam valendo.</p></details>
           <details><summary>É grátis?</summary><p>Sim. Licença MIT. Sem conta, sem assinatura, sem telemetria e sem serviço hospedado pelo CleanYourPhone.</p></details>
         </div>
       </div>
