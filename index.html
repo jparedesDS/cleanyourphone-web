@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#121316">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-xeQE+WP3q8IYpwHq+raR2Wtd96QQTdUcXb8NLX8je8Y=' https://pulse.subtitleme.workers.dev https://www.googletagmanager.com; connect-src https://cleanyourphone-feedback.subtitleme.workers.dev https://pulse.subtitleme.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-xeQE+WP3q8IYpwHq+raR2Wtd96QQTdUcXb8NLX8je8Y=' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://cleanyourphone.org/">
   <link rel="alternate" hreflang="en" href="https://cleanyourphone.org/">
   <link rel="alternate" hreflang="es" href="https://cleanyourphone.org/es.html">
@@ -66,7 +66,6 @@
     }
   }
   </script>
-  <script defer src="https://pulse.subtitleme.workers.dev/t.js" data-site="pk_5f7245f6042d7ac075b6"></script>
   <link rel="stylesheet" href="/consent.css">
   <script defer src="/consent.js?v=2" data-ga="G-T70LXP23MR" data-cookie-domain=".cleanyourphone.org"></script>
 </head>
@@ -97,7 +96,6 @@
         <a href="#profiles">Profiles</a>
         <a href="#safety">Safety</a>
         <a href="#faq">FAQ</a>
-        <a href="#feedback">Feedback</a>
         <a class="nav-mail" href="https://jparedesds.github.io/cleanyourmail-web">CleanYour<span class="wordmark-mail">Mail</span></a>
         <a class="nav-github" href="https://github.com/jparedesDS/cleanyourphone" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> GitHub <span aria-hidden="true">↗</span></a>
         <label class="lang-select-wrap">
@@ -216,12 +214,12 @@ Give me the undo command.</code></pre>
           <article class="path-card">
             <p class="path-label">App · Early MVP</p>
             <h3>Download the app</h3>
-            <p>The app is the simple path for people who prefer buttons over prompts. Windows 10/11 installer, tested on a OnePlus 6T. It backs up first and only continues on a supported, tested phone.</p>
+            <p>The app is the simple path for people who prefer buttons over prompts. Windows 10/11 installer, tested end to end on a OnePlus 6T (Android 11). It backs up first. On any phone it offers an ads-and-spam checklist and a low-risk list of common apps with nothing pre-ticked; a tested model also gets its full profile.</p>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourphone-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-app"/></svg> Download for Windows</a>
-            <p class="path-note">Early MVP · Windows 10/11 · v0.5.0 · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">Connection guide</a></p>
+            <p class="path-note">Early MVP · Windows 10/11 · v0.5.0 (CLI 0.6.0) · unsigned · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">Connection guide</a></p>
           </article>
         </div>
-        <p class="section-note">Prefer the terminal? <a href="https://github.com/jparedesDS/cleanyourphone" rel="noopener">The CLI is still on GitHub.</a></p>
+        <p class="section-note">Prefer the terminal? Install the CLI with <code>pipx install cleanyourphone</code> (0.6.1) or <a href="https://github.com/jparedesDS/cleanyourphone" rel="noopener">get it on GitHub.</a></p>
       </div>
     </section>
 
@@ -235,7 +233,7 @@ Give me the undo command.</code></pre>
           <li>
             <span class="step-number">01</span>
             <h3>Connect locally</h3>
-            <p>Open the repo, enable USB debugging and connect the phone. The tool checks ADB and the device before anything changes.</p>
+            <p>Open the repo, enable USB debugging and connect the phone with a cable, or pair it over Wi-Fi with a QR code (Android 11+). The tool guides each step and checks ADB and the device before anything changes.</p>
           </li>
           <li>
             <span class="step-number">02</span>
@@ -245,10 +243,10 @@ Give me the undo command.</code></pre>
           <li>
             <span class="step-number">03</span>
             <h3>Apply or restore</h3>
-            <p>Apply in batches of five. Verify. Restore exactly what the journal recorded; the backup is the fallback.</p>
+            <p>Apply in batches of five. After the first batch the phone restarts once and waits for you to unlock it: check calls, SMS, camera and Home, then the rest is applied with one final restart. Restore exactly what the journal recorded; the backup is the fallback.</p>
           </li>
         </ol>
-        <p class="section-note">Optional extras: block many in-app ads with Private DNS (not YouTube) and measure free RAM and package counts before and after. <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/ADS.md" rel="noopener">Ads</a> · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/BENCH.md" rel="noopener">Bench</a></p>
+        <p class="section-note">Optional extras: phones without a profile get a low-risk list of common apps. “Find what broke it” traces a problem back to one change, recheck and reapply turn apps off again after a system update, and export keeps your choices for after a reset. Block many in-app ads with Private DNS (not YouTube) and measure free RAM and package counts before and after. <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/ADS.md" rel="noopener">Ads</a> · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/BENCH.md" rel="noopener">Bench</a></p>
       </div>
     </section>
 
@@ -266,6 +264,11 @@ Give me the undo command.</code></pre>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/redmi.png" alt="Redmi" height="24"></div><span>56 profiles · Note, K and A families · documented only</span></li>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/poco.png" alt="POCO" height="24"></div><span>16 profiles · F, X and M families · documented only</span></li>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/oneplus.png" alt="OnePlus" height="24"></div><span>8 profiles · OnePlus 6T device-tested</span></li>
+          <li><div class="brand-logo-row"><b>Motorola</b></div><span>6 profiles · documented only</span></li>
+          <li><div class="brand-logo-row"><b>OPPO</b></div><span>4 profiles · documented only</span></li>
+          <li><div class="brand-logo-row"><b>vivo</b></div><span>5 profiles · documented only</span></li>
+          <li><div class="brand-logo-row"><b>Infinix</b></div><span>3 profiles · documented only</span></li>
+          <li><div class="brand-logo-row"><b>TECNO</b></div><span>2 profiles · documented only</span></li>
         </ul>
         <p class="section-note">Only a <b>device</b> profile on a tested build can auto-apply. Everything else is a reviewable starting point. <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/profiles/README.md" rel="noopener">Browse the 176 profiles ↗</a></p>
         <p class="trademark-note">Brand names and logos are trademarks of their respective owners.</p>
@@ -312,49 +315,9 @@ Give me the undo command.</code></pre>
           <details><summary>What if something goes wrong?</summary><p>Stop. Run <code>restore</code> if ADB still sees the phone. If the undo journal is lost, run <code>restore --from-backup &lt;folder&gt;</code> and review the list. If the phone does not boot, the recovery guide covers safe mode, ADB and recovery; factory reset is the last resort.</p></details>
           <details><summary>Why disable instead of uninstall?</summary><p><code>pm uninstall --user 0</code> removes the package for the main user and can complicate OTA updates, factory-reset expectations or OEM restore flows. <code>pm disable-user --user 0</code> freezes it in place and reverses with <code>pm enable</code>.</p></details>
           <details><summary>Does it work on tablets?</summary><p>Yes, on Android 6+ with ADB. Tablet profiles set <code>form_factor: tablet</code>; a missing dialer or SMS role is a warning, not a failure. Home and keyboard checks still apply.</p></details>
+          <details><summary>My phone isn't in the list?</summary><p>You can still use it. Any phone gets two choices: “only ads and spam”, one checklist where you untick what you want to keep, and “common apps, low risk”, a list from the catalog with nothing pre-ticked that shows what each app does, what stops working and its risk (low, care or expert). Android 6 and newer can change apps; Android 6–7 is not yet tested on a real phone and asks for a one-time acknowledgement. Android 5 gets a report only.</p></details>
           <details><summary>Is it free?</summary><p>Yes. MIT license. No account, no subscription, no telemetry and no CleanYourPhone-hosted service.</p></details>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="feedback">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Feedback</p>
-          <h2>Send a bug, an idea or a phone checklist.</h2>
-          <p>This form sends a message to the CleanYourPhone Discord. No automatic telemetry. Do not include serial numbers, IP addresses, IMEI or MAC addresses.</p>
-        </div>
-        <form class="feedback-form" id="feedback-form" data-endpoint="https://cleanyourphone-feedback.subtitleme.workers.dev" novalidate>
-          <div class="feedback-grid">
-            <label>Type
-              <select name="kind" id="feedback-kind">
-                <option value="feedback">Improvement</option>
-                <option value="bug">Bug</option>
-                <option value="profile">Phone profile request</option>
-              </select>
-            </label>
-            <label>Contact (optional)
-              <input name="contact" id="feedback-contact" maxlength="200" autocomplete="off" placeholder="Discord, GitHub or email">
-            </label>
-          </div>
-          <label>Message
-            <textarea name="message" id="feedback-message" maxlength="4000" rows="5" placeholder="What should change? What failed?"></textarea>
-          </label>
-          <label>Phone checklist (optional)
-            <textarea name="checklist" id="feedback-checklist" maxlength="6000" rows="6" placeholder="Phone model:&#10;Android:&#10;Build:&#10;Profile:&#10;What happened:"></textarea>
-          </label>
-          <label class="feedback-honeypot" aria-hidden="true">Website
-            <input name="website" id="feedback-website" tabindex="-1" autocomplete="off">
-          </label>
-          <label class="feedback-consent">
-            <input type="checkbox" id="feedback-consent">
-            I agree to send this message to the CleanYourPhone Discord.
-          </label>
-          <div class="feedback-actions">
-            <button class="button button-primary" type="submit" id="feedback-submit">Send feedback</button>
-            <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
       </div>
     </section>
 
@@ -388,7 +351,7 @@ Give me the undo command.</code></pre>
       </nav>
     </div>
     <div class="container">
-      <p class="footer-note">No cookies. No analytics. Feedback is sent only when you submit the form.</p>
+      <p class="footer-note">Analytics cookies are used only if you accept them.</p>
     </div>
   </footer>
 

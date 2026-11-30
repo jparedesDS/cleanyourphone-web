@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#121316">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-eUlxBL+eZN6+ELHiUC+enZw/+FbnCGkMN7Jor2fcHKQ=' https://pulse.subtitleme.workers.dev https://www.googletagmanager.com; connect-src https://cleanyourphone-feedback.subtitleme.workers.dev https://pulse.subtitleme.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-eUlxBL+eZN6+ELHiUC+enZw/+FbnCGkMN7Jor2fcHKQ=' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://cleanyourphone.org/ja.html">
   <link rel="alternate" hreflang="en" href="https://cleanyourphone.org/">
   <link rel="alternate" hreflang="es" href="https://cleanyourphone.org/es.html">
@@ -67,7 +67,6 @@
     }
   }
   </script>
-  <script defer src="https://pulse.subtitleme.workers.dev/t.js" data-site="pk_5f7245f6042d7ac075b6"></script>
   <link rel="stylesheet" href="/consent.css">
   <script defer src="/consent.js?v=2" data-ga="G-T70LXP23MR" data-cookie-domain=".cleanyourphone.org"></script>
 </head>
@@ -98,7 +97,6 @@
         <a href="#profiles">プロファイル</a>
         <a href="#safety">安全性</a>
         <a href="#faq">FAQ</a>
-        <a href="#feedback">フィードバック</a>
         <a class="nav-mail" href="https://jparedesds.github.io/cleanyourmail-web">CleanYour<span class="wordmark-mail">Mail</span></a>
         <a class="nav-github" href="https://github.com/jparedesDS/cleanyourphone" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> GitHub <span aria-hidden="true">↗</span></a>
         <label class="lang-select-wrap">
@@ -217,12 +215,12 @@ ADB のみ使用。最初にバックアップ。
           <article class="path-card">
             <p class="path-label">アプリ · 初期 MVP</p>
             <h3>アプリをダウンロード</h3>
-            <p>アプリは、プロンプトよりボタン操作を好む人向けのシンプルな選択肢です。Windows 10/11 用インストーラーで、OnePlus 6T でテスト済みです。最初にバックアップし、サポート対象の検証済み端末でのみ続行します。</p>
+            <p>アプリは、プロンプトよりボタン操作を好む人向けのシンプルな選択肢です。Windows 10/11 用インストーラーで、OnePlus 6T（Android 11）で最初から最後までテスト済みです。最初にバックアップします。どの端末でも「広告とスパム」のリストと、何も事前にチェックされていない低リスクの一般的なアプリのリストを提示し、テスト済みの機種ではプロファイル全体も使えます。</p>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourphone-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-app"/></svg> Windows 版をダウンロード</a>
-            <p class="path-note">初期 MVP · Windows 10/11 · v0.5.0 · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">接続ガイド</a></p>
+            <p class="path-note">初期 MVP · Windows 10/11 · v0.5.0 (CLI 0.6.0) · 未署名 · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">接続ガイド</a></p>
           </article>
         </div>
-        <p class="section-note">ターミナルのほうが好みですか？ <a href="https://github.com/jparedesDS/cleanyourphone" rel="noopener">CLI は今も GitHub にあります。</a></p>
+        <p class="section-note">ターミナルのほうが好みですか？ <code>pipx install cleanyourphone</code> で CLI（0.6.1）をインストールするか、<a href="https://github.com/jparedesDS/cleanyourphone" rel="noopener">GitHub から入手できます。</a></p>
       </div>
     </section>
 
@@ -236,7 +234,7 @@ ADB のみ使用。最初にバックアップ。
           <li>
             <span class="step-number">01</span>
             <h3>ローカルで接続</h3>
-            <p>リポジトリを開き、USB デバッグを有効にして端末を接続します。ツールは何かを変更する前に ADB と端末を確認します。</p>
+            <p>リポジトリを開き、USB デバッグを有効にしてケーブルで端末を接続するか、QR コードで Wi-Fi ペアリングします（Android 11 以降）。ツールが手順を案内し、何かを変更する前に ADB と端末を確認します。</p>
           </li>
           <li>
             <span class="step-number">02</span>
@@ -246,10 +244,10 @@ ADB のみ使用。最初にバックアップ。
           <li>
             <span class="step-number">03</span>
             <h3>適用または復元</h3>
-            <p>5 個ずつのバッチで適用します。検証します。ジャーナルに記録された内容を正確に復元します。バックアップはフォールバックです。</p>
+            <p>5 個ずつのバッチで適用します。最初のバッチの後に端末を一度再起動し、ロック解除を待ちます。通話、SMS、カメラ、ホーム画面を確認したら残りを適用し、最後にもう一度再起動します。ジャーナルに記録された内容を正確に復元します。バックアップはフォールバックです。</p>
           </li>
         </ol>
-        <p class="section-note">任意の追加機能：プライベート DNS で多くのアプリ内広告をブロックし（YouTube は除く）、変更前後の空き RAM とパッケージ数を測定できます。 <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/ADS.md" rel="noopener">広告</a> · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/BENCH.md" rel="noopener">ベンチマーク</a></p>
+        <p class="section-note">任意の追加機能：プロファイルのない端末には、低リスクの一般的なアプリのリストがあります。「原因を探す」で問題の原因となった変更を 1 つに絞り込み、recheck と reapply でシステム更新後に再び有効になったアプリを無効に戻し、export でリセット後のために選択内容を保存できます。プライベート DNS で多くのアプリ内広告をブロックし（YouTube は除く）、変更前後の空き RAM とパッケージ数を測定できます。 <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/ADS.md" rel="noopener">広告</a> · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/BENCH.md" rel="noopener">ベンチマーク</a></p>
       </div>
     </section>
 
@@ -267,6 +265,11 @@ ADB のみ使用。最初にバックアップ。
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/redmi.png" alt="Redmi" height="24"></div><span>56 プロファイル · Note、K、A ファミリー · documented のみ</span></li>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/poco.png" alt="POCO" height="24"></div><span>16 プロファイル · F、X、M ファミリー · documented のみ</span></li>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/oneplus.png" alt="OnePlus" height="24"></div><span>8 プロファイル · OnePlus 6T 実機検証済み</span></li>
+          <li><div class="brand-logo-row"><b>Motorola</b></div><span>6 プロファイル · documented のみ</span></li>
+          <li><div class="brand-logo-row"><b>OPPO</b></div><span>4 プロファイル · documented のみ</span></li>
+          <li><div class="brand-logo-row"><b>vivo</b></div><span>5 プロファイル · documented のみ</span></li>
+          <li><div class="brand-logo-row"><b>Infinix</b></div><span>3 プロファイル · documented のみ</span></li>
+          <li><div class="brand-logo-row"><b>TECNO</b></div><span>2 プロファイル · documented のみ</span></li>
         </ul>
         <p class="section-note">検証済みビルドの <b>device</b> プロファイルだけが自動適用できます。それ以外はすべて、確認してから使う出発点です。 <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/profiles/README.md" rel="noopener">176 個のプロファイルを見る ↗</a></p>
         <p class="trademark-note">ブランド名およびロゴは、それぞれの所有者の商標です。</p>
@@ -312,50 +315,10 @@ ADB のみ使用。最初にバックアップ。
           <details><summary>何かをアンインストールしますか？</summary><p>いいえ。状態を変更するのは <code>pm disable-user --user 0</code> のみです。アンインストール、非表示、データ消去、root 化は行いません。元に戻すのは <code>pm enable</code> です。</p></details>
           <details><summary>問題が起きたらどうすればよいですか？</summary><p>停止してください。ADB がまだ端末を認識している場合は <code>restore</code> を実行します。取り消しジャーナルが失われた場合は、<code>restore --from-backup &lt;folder&gt;</code> を実行してリストを確認してください。端末が起動しない場合、リカバリガイドでセーフモード、ADB、リカバリを説明しています。工場出荷時リセットは最後の手段です。</p></details>
           <details><summary>なぜアンインストールではなく無効化なのですか？</summary><p><code>pm uninstall --user 0</code> はメインユーザーからパッケージを削除し、OTA アップデート、工場出荷時リセット時の想定、OEM の復元フローを複雑にする可能性があります。<code>pm disable-user --user 0</code> はその場で凍結し、<code>pm enable</code> で元に戻せます。</p></details>
-          <details><summary>タブレットでも動きますか？</summary><p>はい、ADB が使える Android 8 以降で動作します。タブレット用プロファイルでは <code>form_factor: tablet</code> を設定します。電話アプリや SMS ロールが見つからない場合は警告であり、失敗ではありません。ホームとキーボードの確認は引き続き適用されます。</p></details>
+          <details><summary>タブレットでも動きますか？</summary><p>はい、ADB が使える Android 6 以降で動作します。タブレット用プロファイルでは <code>form_factor: tablet</code> を設定します。電話アプリや SMS ロールが見つからない場合は警告であり、失敗ではありません。ホームとキーボードの確認は引き続き適用されます。</p></details>
+          <details><summary>自分の端末がリストにない場合は？</summary><p>それでも使えます。どの端末でも 2 つの選択肢があります。「広告とスパムのみ」は残したいもののチェックを外すだけのリストで、「一般的なアプリ（低リスク）」はカタログから作られた、何も事前にチェックされていないリストです。各アプリの役割、使えなくなる機能、リスク（低・注意・上級者向け）が表示されます。Android 6 以降でアプリを変更できます。Android 6～7 は実機で未テストのため、最初に一度だけ確認が必要です。Android 5 はレポートのみです。</p></details>
           <details><summary>無料ですか？</summary><p>はい。MIT ライセンスです。アカウント、サブスクリプション、テレメトリー、CleanYourPhone がホストするサービスはありません。</p></details>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="feedback">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">フィードバック</p>
-          <h2>バグ、アイデア、端末のチェックリストをお送りください。</h2>
-          <p>このフォームは、CleanYourPhone の Discord にメッセージを送信します。自動テレメトリーはありません。シリアル番号、IP アドレス、IMEI、MAC アドレスは記載しないでください。</p>
-        </div>
-        <form class="feedback-form" id="feedback-form" data-endpoint="https://cleanyourphone-feedback.subtitleme.workers.dev" novalidate>
-          <div class="feedback-grid">
-            <label>種類
-              <select name="kind" id="feedback-kind">
-                <option value="feedback">改善提案</option>
-                <option value="bug">バグ</option>
-                <option value="profile">端末プロファイルのリクエスト</option>
-              </select>
-            </label>
-            <label>連絡先（任意）
-              <input name="contact" id="feedback-contact" maxlength="200" autocomplete="off" placeholder="Discord、GitHub、メール">
-            </label>
-          </div>
-          <label>メッセージ
-            <textarea name="message" id="feedback-message" maxlength="4000" rows="5" placeholder="何を変えたいですか？何が失敗しましたか？"></textarea>
-          </label>
-          <label>端末チェックリスト（任意）
-            <textarea name="checklist" id="feedback-checklist" maxlength="6000" rows="6" placeholder="端末モデル：&#10;Android：&#10;ビルド：&#10;プロファイル：&#10;発生したこと："></textarea>
-          </label>
-          <label class="feedback-honeypot" aria-hidden="true">Website
-            <input name="website" id="feedback-website" tabindex="-1" autocomplete="off">
-          </label>
-          <label class="feedback-consent">
-            <input type="checkbox" id="feedback-consent">
-            このメッセージを CleanYourPhone の Discord に送信することに同意します。
-          </label>
-          <div class="feedback-actions">
-            <button class="button button-primary" type="submit" id="feedback-submit">フィードバックを送信</button>
-            <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
       </div>
     </section>
 
@@ -389,7 +352,7 @@ ADB のみ使用。最初にバックアップ。
       </nav>
     </div>
     <div class="container">
-      <p class="footer-note">Cookie は使用しません。アナリティクスもありません。フィードバックはフォームを送信したときだけ送られます。</p>
+      <p class="footer-note">アナリティクスの Cookie は、同意した場合にのみ使用されます。</p>
     </div>
   </footer>
 

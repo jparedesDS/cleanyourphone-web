@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#121316">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-betzXPL5h0Pl4aArpMVUeYjMbZ9YF5SQdHEDItMdskU=' https://pulse.subtitleme.workers.dev https://www.googletagmanager.com; connect-src https://cleanyourphone-feedback.subtitleme.workers.dev https://pulse.subtitleme.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-betzXPL5h0Pl4aArpMVUeYjMbZ9YF5SQdHEDItMdskU=' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://cleanyourphone.org/zh-TW.html">
   <link rel="alternate" hreflang="en" href="https://cleanyourphone.org/">
   <link rel="alternate" hreflang="es" href="https://cleanyourphone.org/es.html">
@@ -67,7 +67,6 @@
     }
   }
   </script>
-  <script defer src="https://pulse.subtitleme.workers.dev/t.js" data-site="pk_5f7245f6042d7ac075b6"></script>
   <link rel="stylesheet" href="/consent.css">
   <script defer src="/consent.js?v=2" data-ga="G-T70LXP23MR" data-cookie-domain=".cleanyourphone.org"></script>
 </head>
@@ -98,7 +97,6 @@
         <a href="#profiles">設定檔</a>
         <a href="#safety">安全</a>
         <a href="#faq">常見問題</a>
-        <a href="#feedback">意見回饋</a>
         <a class="nav-mail" href="https://jparedesds.github.io/cleanyourmail-web">CleanYour<span class="wordmark-mail">Mail</span></a>
         <a class="nav-github" href="https://github.com/jparedesDS/cleanyourphone" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> GitHub <span aria-hidden="true">↗</span></a>
         <label class="lang-select-wrap">
@@ -217,12 +215,12 @@ https://github.com/<wbr>jparedesDS/<wbr>cleanyourphone
           <article class="path-card">
             <p class="path-label">應用程式 · 早期 MVP</p>
             <h3>下載應用程式</h3>
-            <p>對偏好按鈕而非提示詞的人來說，應用程式是簡單的選擇。Windows 10/11 安裝程式，已在 OnePlus 6T 上測試。它會先備份，且只在受支援、經測試的手機上繼續。</p>
+            <p>對偏好按鈕而非提示詞的人來說，應用程式是簡單的選擇。Windows 10/11 安裝程式，已在 OnePlus 6T（Android 11）上完成端對端測試。它會先備份。在任何手機上都會提供「廣告與垃圾訊息」清單，以及不預先勾選任何項目的低風險常見應用程式清單；經測試的機型還會取得完整設定檔。</p>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourphone-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-app"/></svg> 下載 Windows 版</a>
-            <p class="path-note">早期 MVP · Windows 10/11 · v0.5.0 · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">連線指南</a></p>
+            <p class="path-note">早期 MVP · Windows 10/11 · v0.5.0 (CLI 0.6.0) · 未簽署 · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">連線指南</a></p>
           </article>
         </div>
-        <p class="section-note">偏好終端機？<a href="https://github.com/jparedesDS/cleanyourphone" rel="noopener">CLI 仍保留在 GitHub。</a></p>
+        <p class="section-note">偏好終端機？用 <code>pipx install cleanyourphone</code> 安裝 CLI（0.6.1），或<a href="https://github.com/jparedesDS/cleanyourphone" rel="noopener">從 GitHub 取得。</a></p>
       </div>
     </section>
 
@@ -236,7 +234,7 @@ https://github.com/<wbr>jparedesDS/<wbr>cleanyourphone
           <li>
             <span class="step-number">01</span>
             <h3>在本機連線</h3>
-            <p>開啟儲存庫、啟用 USB 偵錯並連接手機。工具會在變更任何東西之前檢查 ADB 與裝置。</p>
+            <p>開啟儲存庫、啟用 USB 偵錯並用傳輸線連接手機，或以 QR 碼透過 Wi-Fi 配對（Android 11 以上）。工具會一步步引導，並在變更任何東西之前檢查 ADB 與裝置。</p>
           </li>
           <li>
             <span class="step-number">02</span>
@@ -246,10 +244,10 @@ https://github.com/<wbr>jparedesDS/<wbr>cleanyourphone
           <li>
             <span class="step-number">03</span>
             <h3>套用或還原</h3>
-            <p>每五個一批套用。驗證。完全依照日誌記錄的內容還原；備份是備援方案。</p>
+            <p>每五個一批套用。第一批之後手機會重新啟動一次並等你解鎖：檢查通話、簡訊、相機與主畫面，接著套用其餘項目，最後再重新啟動一次。完全依照日誌記錄的內容還原；備份是備援方案。</p>
           </li>
         </ol>
-        <p class="section-note">選用附加功能：用私人 DNS 封鎖許多應用程式內廣告（不含 YouTube），並測量變更前後的可用 RAM 與套件數量。 <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/ADS.md" rel="noopener">廣告</a> · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/BENCH.md" rel="noopener">效能測試</a></p>
+        <p class="section-note">選用附加功能：沒有設定檔的手機可使用低風險常見應用程式清單。「找出問題所在」會把問題追溯到某一項變更，recheck 與 reapply 會在系統更新後再次停用應用程式，export 可保存你的選擇供重設後使用。用私人 DNS 封鎖許多應用程式內廣告（不含 YouTube），並測量變更前後的可用 RAM 與套件數量。 <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/ADS.md" rel="noopener">廣告</a> · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/BENCH.md" rel="noopener">效能測試</a></p>
       </div>
     </section>
 
@@ -267,6 +265,11 @@ https://github.com/<wbr>jparedesDS/<wbr>cleanyourphone
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/redmi.png" alt="Redmi" height="24"></div><span>56 個設定檔 · Note、K 與 A 系列 · 僅限 documented</span></li>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/poco.png" alt="POCO" height="24"></div><span>16 個設定檔 · F、X 與 M 系列 · 僅限 documented</span></li>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/oneplus.png" alt="OnePlus" height="24"></div><span>8 個設定檔 · OnePlus 6T 經實機測試</span></li>
+          <li><div class="brand-logo-row"><b>Motorola</b></div><span>6 個設定檔 · 僅限 documented</span></li>
+          <li><div class="brand-logo-row"><b>OPPO</b></div><span>4 個設定檔 · 僅限 documented</span></li>
+          <li><div class="brand-logo-row"><b>vivo</b></div><span>5 個設定檔 · 僅限 documented</span></li>
+          <li><div class="brand-logo-row"><b>Infinix</b></div><span>3 個設定檔 · 僅限 documented</span></li>
+          <li><div class="brand-logo-row"><b>TECNO</b></div><span>2 個設定檔 · 僅限 documented</span></li>
         </ul>
         <p class="section-note">只有在已測試版本上的 <b>device</b> 設定檔才能自動套用。其餘一切都只是可供檢視的起點。 <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/profiles/README.md" rel="noopener">瀏覽 176 個設定檔 ↗</a></p>
         <p class="trademark-note">品牌名稱與標誌為其各自所有者的商標。</p>
@@ -312,50 +315,10 @@ https://github.com/<wbr>jparedesDS/<wbr>cleanyourphone
           <details><summary>會解除安裝任何東西嗎？</summary><p>不會。唯一的狀態變更是 <code>pm disable-user --user 0</code>。不解除安裝、不隱藏、不清除、不 root。<code>pm enable</code> 就是復原。</p></details>
           <details><summary>如果出了問題怎麼辦？</summary><p>停下來。如果 ADB 仍能看到手機，執行 <code>restore</code>。如果復原日誌遺失，執行 <code>restore --from-backup &lt;folder&gt;</code> 並檢視清單。如果手機無法開機，復原指南涵蓋安全模式、ADB 與 recovery；出廠重置是最後手段。</p></details>
           <details><summary>為什麼要停用而不是解除安裝？</summary><p><code>pm uninstall --user 0</code> 會為主使用者移除套件，並可能讓 OTA 更新、出廠重置的預期或 OEM 還原流程變得複雜。<code>pm disable-user --user 0</code> 則將其凍結在原處，並可用 <code>pm enable</code> 復原。</p></details>
-          <details><summary>平板電腦也能用嗎？</summary><p>可以，只要 Android 8 以上並具備 ADB。平板設定檔會設定 <code>form_factor: tablet</code>；缺少撥號程式或簡訊角色只是警告，不是失敗。Home 與鍵盤檢查仍然適用。</p></details>
+          <details><summary>平板電腦也能用嗎？</summary><p>可以，只要 Android 6 以上並具備 ADB。平板設定檔會設定 <code>form_factor: tablet</code>；缺少撥號程式或簡訊角色只是警告，不是失敗。Home 與鍵盤檢查仍然適用。</p></details>
+          <details><summary>我的手機不在清單中？</summary><p>照樣可以使用。任何手機都有兩種選擇：「僅廣告與垃圾訊息」是一份清單，你只需取消勾選想保留的項目；「常見應用程式，低風險」是來自目錄、不預先勾選任何項目的清單，會顯示每個應用程式的用途、停用後哪些功能失效以及風險等級（低、謹慎或專家）。Android 6 以上可以變更應用程式；Android 6–7 尚未在實機上測試，需要一次性確認。Android 5 只會產生報告。</p></details>
           <details><summary>免費嗎？</summary><p>是的。MIT 授權。沒有帳號、沒有訂閱、沒有遙測，也沒有 CleanYourPhone 託管的服務。</p></details>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="feedback">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">意見回饋</p>
-          <h2>送出錯誤回報、想法或手機檢查清單。</h2>
-          <p>此表單會將訊息傳送到 CleanYourPhone 的 Discord。沒有自動遙測。請勿包含序號、IP 位址、IMEI 或 MAC 位址。</p>
-        </div>
-        <form class="feedback-form" id="feedback-form" data-endpoint="https://cleanyourphone-feedback.subtitleme.workers.dev" novalidate>
-          <div class="feedback-grid">
-            <label>類型
-              <select name="kind" id="feedback-kind">
-                <option value="feedback">改進建議</option>
-                <option value="bug">錯誤</option>
-                <option value="profile">手機設定檔請求</option>
-              </select>
-            </label>
-            <label>聯絡方式（選填）
-              <input name="contact" id="feedback-contact" maxlength="200" autocomplete="off" placeholder="Discord、GitHub 或電子郵件">
-            </label>
-          </div>
-          <label>訊息
-            <textarea name="message" id="feedback-message" maxlength="4000" rows="5" placeholder="應該改變什麼？哪裡失敗了？"></textarea>
-          </label>
-          <label>手機檢查清單（選填）
-            <textarea name="checklist" id="feedback-checklist" maxlength="6000" rows="6" placeholder="手機型號：&#10;Android：&#10;版本號碼：&#10;設定檔：&#10;發生什麼事："></textarea>
-          </label>
-          <label class="feedback-honeypot" aria-hidden="true">Website
-            <input name="website" id="feedback-website" tabindex="-1" autocomplete="off">
-          </label>
-          <label class="feedback-consent">
-            <input type="checkbox" id="feedback-consent">
-            我同意將此訊息傳送到 CleanYourPhone 的 Discord。
-          </label>
-          <div class="feedback-actions">
-            <button class="button button-primary" type="submit" id="feedback-submit">送出意見回饋</button>
-            <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
       </div>
     </section>
 
@@ -389,7 +352,7 @@ https://github.com/<wbr>jparedesDS/<wbr>cleanyourphone
       </nav>
     </div>
     <div class="container">
-      <p class="footer-note">沒有 Cookie。沒有流量分析。只有在送出表單時才會傳送意見回饋。</p>
+      <p class="footer-note">只有在你同意後才會使用分析 Cookie。</p>
     </div>
   </footer>
 

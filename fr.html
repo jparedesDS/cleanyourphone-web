@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#121316">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-R/whzhoFUZZiB1uieY/KyXl/iMqi6iEhNFP0WbwR/II=' https://pulse.subtitleme.workers.dev https://www.googletagmanager.com; connect-src https://cleanyourphone-feedback.subtitleme.workers.dev https://pulse.subtitleme.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' 'sha256-R/whzhoFUZZiB1uieY/KyXl/iMqi6iEhNFP0WbwR/II=' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; upgrade-insecure-requests">
   <link rel="canonical" href="https://cleanyourphone.org/fr.html">
   <link rel="alternate" hreflang="en" href="https://cleanyourphone.org/">
   <link rel="alternate" hreflang="es" href="https://cleanyourphone.org/es.html">
@@ -67,7 +67,6 @@
     }
   }
   </script>
-  <script defer src="https://pulse.subtitleme.workers.dev/t.js" data-site="pk_5f7245f6042d7ac075b6"></script>
   <link rel="stylesheet" href="/consent.css">
   <script defer src="/consent.js?v=2" data-ga="G-T70LXP23MR" data-cookie-domain=".cleanyourphone.org"></script>
 </head>
@@ -98,7 +97,6 @@
         <a href="#profiles">Profils</a>
         <a href="#safety">Sécurité</a>
         <a href="#faq">FAQ</a>
-        <a href="#feedback">Retours</a>
         <a class="nav-mail" href="https://jparedesds.github.io/cleanyourmail-web">CleanYour<span class="wordmark-mail">Mail</span></a>
         <a class="nav-github" href="https://github.com/jparedesDS/cleanyourphone" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> GitHub <span aria-hidden="true">↗</span></a>
         <label class="lang-select-wrap">
@@ -217,12 +215,12 @@ Donne-moi la commande pour annuler.</code></pre>
           <article class="path-card">
             <p class="path-label">App · MVP initial</p>
             <h3>Téléchargez l’app</h3>
-            <p>L’app est la voie simple pour les personnes qui préfèrent les boutons aux prompts. Programme d’installation Windows 10/11, testé sur un OnePlus 6T. Elle sauvegarde d’abord et ne continue que sur un téléphone compatible et testé.</p>
+            <p>L’app est la voie simple pour les personnes qui préfèrent les boutons aux prompts. Programme d’installation Windows 10/11, testé de bout en bout sur un OnePlus 6T (Android 11). Elle sauvegarde d’abord. Sur n’importe quel téléphone, elle propose une liste pubs et spam et une liste d’apps courantes à faible risque, sans rien de coché d’avance ; un modèle testé reçoit aussi son profil complet.</p>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourphone-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-app"/></svg> Télécharger pour Windows</a>
-            <p class="path-note">MVP initial · Windows 10/11 · v0.5.0 · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">Guide de connexion</a></p>
+            <p class="path-note">MVP initial · Windows 10/11 · v0.5.0 (CLI 0.6.0) · non signée · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/CONNECT.md" rel="noopener">Guide de connexion</a></p>
           </article>
         </div>
-        <p class="section-note">Vous préférez le terminal ? <a href="https://github.com/jparedesDS/cleanyourphone" rel="noopener">La CLI reste sur GitHub.</a></p>
+        <p class="section-note">Vous préférez le terminal ? Installez la CLI avec <code>pipx install cleanyourphone</code> (0.6.1) ou <a href="https://github.com/jparedesDS/cleanyourphone" rel="noopener">récupérez-la sur GitHub.</a></p>
       </div>
     </section>
 
@@ -236,7 +234,7 @@ Donne-moi la commande pour annuler.</code></pre>
           <li>
             <span class="step-number">01</span>
             <h3>Connectez en local</h3>
-            <p>Ouvrez le dépôt, activez le débogage USB et connectez le téléphone. L’outil vérifie ADB et l’appareil avant de changer quoi que ce soit.</p>
+            <p>Ouvrez le dépôt, activez le débogage USB et branchez le téléphone par câble, ou associez-le en Wi-Fi avec un QR code (Android 11+). L’outil vous guide à chaque étape et vérifie ADB et l’appareil avant de changer quoi que ce soit.</p>
           </li>
           <li>
             <span class="step-number">02</span>
@@ -246,10 +244,10 @@ Donne-moi la commande pour annuler.</code></pre>
           <li>
             <span class="step-number">03</span>
             <h3>Appliquez ou restaurez</h3>
-            <p>Appliquez par lots de cinq. Vérifiez. Restaurez exactement ce que le journal a enregistré ; la sauvegarde est le filet de secours.</p>
+            <p>Appliquez par lots de cinq. Après le premier lot, le téléphone redémarre une fois et attend que vous le déverrouilliez : vérifiez appels, SMS, appareil photo et Home, puis le reste est appliqué avec un dernier redémarrage. Restaurez exactement ce que le journal a enregistré ; la sauvegarde est le filet de secours.</p>
           </li>
         </ol>
-        <p class="section-note">En option : bloquez de nombreuses pubs intégrées aux apps avec le DNS privé (pas YouTube) et mesurez la RAM libre et le nombre de paquets avant et après. <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/ADS.md" rel="noopener">Pubs</a> · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/BENCH.md" rel="noopener">Bench</a></p>
+        <p class="section-note">En option : les téléphones sans profil ont une liste d’apps courantes à faible risque. « Trouver ce qui l’a cassé » remonte un problème jusqu’à un seul changement, recheck et reapply désactivent à nouveau les apps après une mise à jour système, et export garde vos choix pour après une réinitialisation. Bloquez de nombreuses pubs intégrées aux apps avec le DNS privé (pas YouTube) et mesurez la RAM libre et le nombre de paquets avant et après. <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/ADS.md" rel="noopener">Pubs</a> · <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/docs/BENCH.md" rel="noopener">Bench</a></p>
       </div>
     </section>
 
@@ -267,6 +265,11 @@ Donne-moi la commande pour annuler.</code></pre>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/redmi.png" alt="Redmi" height="24"></div><span>56 profils · familles Note, K et A · documentés uniquement</span></li>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/poco.png" alt="POCO" height="24"></div><span>16 profils · familles F, X et M · documentés uniquement</span></li>
           <li><div class="brand-logo-row"><img class="brand-logo" src="assets/brands/oneplus.png" alt="OnePlus" height="24"></div><span>8 profils · OnePlus 6T testé sur appareil</span></li>
+          <li><div class="brand-logo-row"><b>Motorola</b></div><span>6 profils · documentés uniquement</span></li>
+          <li><div class="brand-logo-row"><b>OPPO</b></div><span>4 profils · documentés uniquement</span></li>
+          <li><div class="brand-logo-row"><b>vivo</b></div><span>5 profils · documentés uniquement</span></li>
+          <li><div class="brand-logo-row"><b>Infinix</b></div><span>3 profils · documentés uniquement</span></li>
+          <li><div class="brand-logo-row"><b>TECNO</b></div><span>2 profils · documentés uniquement</span></li>
         </ul>
         <p class="section-note">Seul un profil <b>device</b> sur un build testé peut s’appliquer automatiquement. Tout le reste est un point de départ à examiner. <a href="https://github.com/jparedesDS/cleanyourphone/blob/main/profiles/README.md" rel="noopener">Parcourir les 176 profils ↗</a></p>
         <p class="trademark-note">Les noms et logos des marques appartiennent à leurs propriétaires respectifs.</p>
@@ -313,49 +316,9 @@ Donne-moi la commande pour annuler.</code></pre>
           <details><summary>Et si quelque chose se passe mal ?</summary><p>Arrêtez. Lancez <code>restore</code> si ADB voit encore le téléphone. Si le journal d’annulation est perdu, lancez <code>restore --from-backup &lt;dossier&gt;</code> et vérifiez la liste. Si le téléphone ne démarre pas, le guide de récupération couvre le mode sans échec, ADB et le mode recovery ; la réinitialisation d’usine est le dernier recours.</p></details>
           <details><summary>Pourquoi désactiver au lieu de désinstaller ?</summary><p><code>pm uninstall --user 0</code> supprime le paquet pour l’utilisateur principal et peut compliquer les mises à jour OTA, la réinitialisation d’usine ou les flux de restauration du fabricant. <code>pm disable-user --user 0</code> le gèle sur place et revient en arrière avec <code>pm enable</code>.</p></details>
           <details><summary>Fonctionne-t-elle sur tablette ?</summary><p>Oui, sur Android 6+ avec ADB. Les profils tablette définissent <code>form_factor: tablet</code>. Un composeur ou un rôle SMS manquant est un avertissement, pas un échec. Les vérifications Home et clavier s’appliquent toujours.</p></details>
+          <details><summary>Mon téléphone n’est pas dans la liste ?</summary><p>Vous pouvez quand même l’utiliser. Tout téléphone a deux choix : « seulement pubs et spam », une liste où vous décochez ce que vous voulez garder, et « apps courantes, faible risque », une liste du catalogue sans rien de coché d’avance qui indique ce que fait chaque app, ce qui cesse de fonctionner et son risque (faible, prudence ou expert). Android 6 et versions ultérieures peuvent modifier des apps ; Android 6–7 n’a pas encore été testé sur un vrai téléphone et demande une confirmation unique. Android 5 n’obtient qu’un rapport.</p></details>
           <details><summary>Est-ce gratuit ?</summary><p>Oui. Licence MIT. Pas de compte, pas d’abonnement, pas de télémétrie et aucun service hébergé par CleanYourPhone.</p></details>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="feedback">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Retours</p>
-          <h2>Envoyez un bug, une idée ou une checklist de téléphone.</h2>
-          <p>Ce formulaire envoie un message au Discord de CleanYourPhone. Aucune télémétrie automatique. N’incluez pas de numéros de série, d’adresses IP, d’IMEI ni d’adresses MAC.</p>
-        </div>
-        <form class="feedback-form" id="feedback-form" data-endpoint="https://cleanyourphone-feedback.subtitleme.workers.dev" novalidate>
-          <div class="feedback-grid">
-            <label>Type
-              <select name="kind" id="feedback-kind">
-                <option value="feedback">Amélioration</option>
-                <option value="bug">Bug</option>
-                <option value="profile">Demande de profil de téléphone</option>
-              </select>
-            </label>
-            <label>Contact (facultatif)
-              <input name="contact" id="feedback-contact" maxlength="200" autocomplete="off" placeholder="Discord, GitHub ou e-mail">
-            </label>
-          </div>
-          <label>Message
-            <textarea name="message" id="feedback-message" maxlength="4000" rows="5" placeholder="Qu’est-ce qui devrait changer ? Qu’est-ce qui a échoué ?"></textarea>
-          </label>
-          <label>Checklist du téléphone (facultatif)
-            <textarea name="checklist" id="feedback-checklist" maxlength="6000" rows="6" placeholder="Modèle :&#10;Android :&#10;Build :&#10;Profil :&#10;Ce qui s’est passé :"></textarea>
-          </label>
-          <label class="feedback-honeypot" aria-hidden="true">Website
-            <input name="website" id="feedback-website" tabindex="-1" autocomplete="off">
-          </label>
-          <label class="feedback-consent">
-            <input type="checkbox" id="feedback-consent">
-            J’accepte d’envoyer ce message au Discord de CleanYourPhone.
-          </label>
-          <div class="feedback-actions">
-            <button class="button button-primary" type="submit" id="feedback-submit">Envoyer un retour</button>
-            <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
       </div>
     </section>
 
@@ -389,7 +352,7 @@ Donne-moi la commande pour annuler.</code></pre>
       </nav>
     </div>
     <div class="container">
-      <p class="footer-note">Aucun cookie. Aucune analyse d’audience. Le retour n’est envoyé que lorsque vous validez le formulaire.</p>
+      <p class="footer-note">Les cookies de mesure d’audience ne sont utilisés que si vous les acceptez.</p>
     </div>
   </footer>
 

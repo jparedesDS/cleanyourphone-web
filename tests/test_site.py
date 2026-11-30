@@ -63,11 +63,12 @@ class SiteTest(unittest.TestCase):
                 for target in re.findall(rf'{attr}="([^"]+)"', text):
                     if target.startswith(("#", "http://", "https://", "mailto:", "tel:")):
                         continue
-                    target = target.split("#", 1)[0]
+                    target = target.split("#", 1)[0].split("?", 1)[0]
                     if not target:
                         continue
+                    base = ROOT if target.startswith("/") else page.parent
                     with self.subTest(page=name, target=target):
-                        self.assertTrue((page.parent / target).resolve().exists())
+                        self.assertTrue((base / target.lstrip("/")).resolve().exists())
 
     def test_language_switch(self):
         for name in PAGES_WITH_JSONLD:
@@ -75,19 +76,59 @@ class SiteTest(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertIn('id="language-select"', text)
                 self.assertEqual(text.count('id="language-select"'), 1)
-                self.assertEqual(len(re.findall(r'<option value="[^"]+"', text)), 13)
+                self.assertEqual(len(re.findall(r'<option value="[^"]+"', text)), 10)
                 selected = re.findall(
                     r'<option value="([^"]+)" selected>', text
                 )
                 self.assertEqual(selected, [name])
 
-    def test_no_analytics_or_tracking(self):
+    def test_no_tracking_loads_without_consent(self):
+        """No tracker in the HTML; Google Analytics only through consent.js after consent."""
         for name in PAGES:
-            text = (ROOT / name).read_text(encoding="utf-8").lower()
+            text = (ROOT / name).read_text(encoding="utf-8")
             with self.subTest(page=name):
-                for marker in ("google-analytics", "googletagmanager", "plausible.io",
-                               "matomo", "hotjar", "segment.com"):
-                    self.assertNotIn(marker, text)
+                for marker in ("pulse.subtitleme", "plausible.io", "matomo", "hotjar",
+                               "segment.com", "umami", "fathom", "clarity.ms"):
+                    self.assertNotIn(marker, text.lower())
+                # GA may appear only in the CSP meta and as consent.js's data-ga.
+                without_csp = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", text)
+                for marker in ("google-analytics", "googletagmanager", "gtag("):
+                    self.assertNotIn(marker, without_csp.lower())
+                scripts = re.findall(r"<script\b[^>]*>", text)
+                for tag in scripts:
+                    self.assertNotIn("gtag", tag.lower())
+                    self.assertNotIn("googletagmanager", tag.lower())
+                ga_tags = [tag for tag in scripts if "data-ga=" in tag]
+                self.assertLessEqual(len(ga_tags), 1)
+                for tag in ga_tags:
+                    self.assertRegex(tag, r'src="/consent\.js(\?[^"]*)?"')
+
+        js = (ROOT / "consent.js").read_text(encoding="utf-8")
+        # GA is injected only inside load(), after a denied consent default.
+        load = js.split("function load()", 1)[1].split("\n  }\n", 1)[0]
+        default = load.index("gtag('consent', 'default'")
+        inject = load.index("googletagmanager.com/gtag/js")
+        self.assertLess(default, inject)
+        self.assertIn("analytics_storage: 'denied'", load[default:inject])
+        self.assertIn("ad_storage: 'denied'", load[default:inject])
+        self.assertLess(inject, load.index("gtag('consent', 'update'"))
+        self.assertEqual(js.count("googletagmanager.com"), 1)
+        # load() runs only for a "granted" choice.
+        self.assertEqual(len(re.findall(r"\bload\(\);", js)), 2)
+        self.assertIn("if (choice === 'granted') {\n    load();", js)
+        self.assertIn("if (value === 'granted') load();", js)
+
+    def test_no_pulse_anywhere(self):
+        skip = {".git", "__pycache__", ".pytest_cache", "tests"}
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or skip.intersection(path.relative_to(ROOT).parts):
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertNotIn("pulse.subtitleme", text.lower())
 
     def test_start_nav_link_points_to_start_section(self):
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
@@ -348,21 +389,23 @@ class SiteTest(unittest.TestCase):
         js = (ROOT / "app.js").read_text(encoding="utf-8").lower()
         for marker in ("xmlhttprequest", "websocket", "sendbeacon"):
             self.assertNotIn(marker, js)
-        self.assertEqual(js.count("fetch("), 1)
+        self.assertEqual(js.count("fetch("), 0)
 
-    def test_feedback_form_only_posts_to_the_worker(self):
-        endpoint = "https://cleanyourphone-feedback.subtitleme.workers.dev"
-        for name in PAGES_WITH_JSONLD:
+    def test_no_feedback_section_or_links(self):
+        """The feedback form moved off the site; GitHub Discussions is the way to give feedback."""
+        for name in PAGES:
             text = (ROOT / name).read_text(encoding="utf-8")
             with self.subTest(page=name):
-                self.assertIn('id="feedback-form"', text)
-                self.assertIn(f'data-endpoint="{endpoint}"', text)
-                self.assertIn("feedback-consent", text)
-                self.assertIn(f"connect-src {endpoint}", text)
+                self.assertNotIn('id="feedback"', text)
+                self.assertNotIn('href="#feedback"', text)
+                self.assertNotIn('id="feedback-form"', text)
+                self.assertNotIn("cleanyourphone-feedback.subtitleme.workers.dev", text)
+        for name in PAGES_WITH_JSONLD:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(page=name, link="discussions"):
+                self.assertIn("https://github.com/jparedesDS/cleanyourphone/discussions", text)
         js = (ROOT / "app.js").read_text(encoding="utf-8")
-        self.assertIn(f"const endpoint", js)
-        self.assertIn("fetch(endpoint", js)
-        self.assertIn("Content-Type", js)
+        self.assertNotIn("feedback", js.lower())
 
     def test_page_language(self):
         for name, (language, _path) in LANGUAGES.items():
